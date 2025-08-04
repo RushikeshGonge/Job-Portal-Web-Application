@@ -33,4 +33,30 @@ public class JobRestController {
         service.addJob(jobPost);
     }
 
+    @PutMapping("jobPost")
+    public void updateJob(@RequestBody JobPost jobPost)
+    {
+        service.updateJob(jobPost);
+    }
+
+    @DeleteMapping("jobPost/{postId}")
+    public String deleteJob(@PathVariable("postId") int postId)
+    {
+        service.deleteJob(postId);
+        return "Job Deleted";
+    }
+
+    @GetMapping("load")
+    public String load()
+    {
+        service.load();
+        return "Load Successful";
+    }
+
+    @GetMapping("jobPosts/keyword/{keyword}")
+    public List<JobPost> searchByKeyword(@PathVariable("keyword") String keyword)
+    {
+        return service.search(keyword);
+    }
+
 }
